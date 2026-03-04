@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cocar Sagrado</title>
+
+<style>
+body {
+    margin:0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background:#0f1f14;
+    color:#e8f5e9;
+}
+
+header {
+    background:#1b5e20;
+    padding:15px 20px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:sticky;
+    top:0;
+    box-shadow:0 2px 10px rgba(0,0,0,0.4);
+}
+
+.title-area h1 {
+    margin:0;
+    font-size:24px;
+}
+
+.subtitle {
+    font-size:13px;
+    color:#a5d6a7;
+}
+
+.menu {
+    position:relative;
+    font-size:22px;
+    cursor:pointer;
+    padding:5px 10px;
+}
+
+.menu-content {
+    display:none;
+    position:absolute;
+    right:0;
+    top:40px;
+    background:#1b5e20;
+    border-radius:8px;
+    min-width:180px;
+    box-shadow:0 4px 15px rgba(0,0,0,0.5);
+    overflow:hidden;
+}
+
+.menu-content a {
+    display:block;
+    padding:14px;
+    border-bottom:1px solid #2e7d32;
+    transition:0.3s;
+}
+
+.menu-content a:hover {
+    background:#2e7d32;
+}
+
+.menu:hover .menu-content {
+    display:block;
+}
+
+section {
+    display:none;
+    padding:40px 20px;
+    max-width:1000px;
+    margin:auto;
+    animation:fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from {opacity:0;}
+    to {opacity:1;}
+}
+
+.active {
+    display:block;
+}
+
+.description-box {
+    background:#1b5e20;
+    padding:30px;
+    border-radius:12px;
+    box-shadow:0 6px 20px rgba(0,0,0,0.4);
+    line-height:1.6;
+}
+
+.gallery {
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(200px,1fr));
+    gap:20px;
+}
+
+.gallery img {
+    width:100%;
+    border-radius:12px;
+    box-shadow:0 6px 20px rgba(0,0,0,0.5);
+    transition:0.3s;
+}
+
+.gallery img:hover {
+    transform:scale(1.05);
+}
+
+.socials {
+    text-align:center;
+}
+
+.socials a {
+    display:inline-block;
+    margin:15px;
+    padding:12px 25px;
+    background:#43a047;
+    border-radius:8px;
+    color:white;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.socials a:hover {
+    background:#66bb6a;
+}
+
+footer {
+    text-align:center;
+    padding:20px;
+    font-size:12px;
+    color:#81c784;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="title-area">
+        <h1>Cocar Sagrado</h1>
+        <div class="subtitle">Cami e Matheus</div>
+    </div>
+
+    <div class="menu">
+        ⋮
+        <div class="menu-content">
+            <a onclick="showSection('copa1')">Primeira Copa</a>
+            <a onclick="showSection('copa2')">Segunda Copa</a>
+            <a onclick="showSection('copa3')">Última Copa</a>
+        </div>
+    </div>
+</header>
+
+<!-- Primeira Copa -->
+<section id="copa1" class="active">
+    <h2>Sobre o Cocar</h2>
+    <div class="description-box">
+        O Cocar Sagrado representa união, história e identidade.
+        Cada detalhe carrega significado, cada cor possui um propósito.
+        Este projeto nasce da conexão entre tradição e expressão pessoal,
+        criado com dedicação por Cami e Matheus.
+    </div>
+</section>
+
+<!-- Segunda Copa -->
+<section id="copa2">
+    <h2>Fotos do Cocar</h2>
+    <div class="gallery">
+        <img src="cocar1.jpg">
+        <img src="cocar2.jpg">
+        <img src="cocar3.jpg">
+    </div>
+</section>
+
+<!-- Última Copa -->
+<section id="copa3">
+    <h2>Redes Sociais</h2>
+    <div class="socials">
+        <a href="#" target="_blank">Instagram</a>
+        <a href="#" target="_blank">TikTok</a>
+        <a href="#" target="_blank">WhatsApp</a>
+    </div>
+</section>
+
+<footer>
+© 2026 Cocar Sagrado
+</footer>
+
+<script>
+function showSection(id){
+    document.querySelectorAll("section").forEach(sec => sec.classList.remove("active"));
+    document.getElementById(id).classList.add("active");
+}
+</script>
+
+</body>
+</html>
